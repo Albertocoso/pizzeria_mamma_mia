@@ -1,0 +1,17 @@
+.hero {
+    background-image: url("./assets/Header.jpg");
+    background-size: cover;
+    background-position: center;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+
+.hero-overlay {
+    background: rgba(0, 0, 0, 0.55);
+    padding: 2.5rem 1.5rem;
+    border-radius: 0.75rem;
+}
