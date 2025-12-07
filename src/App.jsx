@@ -1,6 +1,8 @@
 import Navbar from "./Navbar";
-import Home from "./Home";
 import Footer from "./Footer";
+import Home from "./Home";
+import Register from "./Register";
+import Login from "./Login";
 
 function App() {
   return (
@@ -8,6 +10,8 @@ function App() {
       <Navbar />
       <Home />
       <Footer />
+      {/* <Register /> */}
+      {/* <Login /> */}
     </>
   );
 }
