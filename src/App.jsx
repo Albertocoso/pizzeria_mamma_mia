@@ -1,17 +1,21 @@
-import Navbar from "./Navbar";
-import Footer from "./Footer";
-import Home from "./Home";
-import Register from "./Register";
-import Login from "./Login";
+import Navbar from "./Navbar.jsx";
+import Footer from "./Footer.jsx";
+
+import Home from "./Home.jsx";
+import Cart from "./Cart.jsx";
+
+// import Login from "./Login.jsx";
+// import Register from "./Register.jsx";
 
 function App() {
   return (
     <>
       <Navbar />
       <Home />
-      <Footer />
-      {/* <Register /> */}
+      {/* <Cart /> */}
       {/* <Login /> */}
+      {/* <Register /> */}
+      <Footer />
     </>
   );
 }
