@@ -1,4 +1,13 @@
+import { useContext } from "react";
+import { CartContext } from "./context/CartContext.jsx";
+
 const CardPizza = ({ id, name, price, ingredients = [], img, desc }) => {
+    const { addToCart } = useContext(CartContext);
+
+    const handleAdd = () => {
+        addToCart({ id, name, price, img });
+    };
+
     return (
         <div className="card h-100 shadow-sm">
             <img src={img} className="card-img-top" alt={name} />
@@ -8,11 +17,7 @@ const CardPizza = ({ id, name, price, ingredients = [], img, desc }) => {
                     {name} <small className="text-muted">({id})</small>
                 </h5>
 
-                {desc && (
-                    <p className="card-text small text-muted">
-                        {desc}
-                    </p>
-                )}
+                {desc && <p className="card-text small text-muted">{desc}</p>}
 
                 <p className="fw-semibold mb-1">Ingredientes:</p>
                 <ul className="mb-3">
@@ -28,7 +33,9 @@ const CardPizza = ({ id, name, price, ingredients = [], img, desc }) => {
 
                     <div className="d-flex gap-2">
                         <button className="btn btn-outline-primary btn-sm">Ver más</button>
-                        <button className="btn btn-primary btn-sm">Añadir 🛒</button>
+                        <button className="btn btn-primary btn-sm" onClick={handleAdd}>
+                            Añadir 🛒
+                        </button>
                     </div>
                 </div>
             </div>

@@ -1,24 +1,8 @@
-import { useEffect, useState } from "react";
 import Header from "../Header.jsx";
 import CardPizza from "../CardPizza.jsx";
+import { pizzas } from "../pizzas.js";
 
 const Home = () => {
-    const [pizzas, setPizzas] = useState([]);
-
-    useEffect(() => {
-        const obtenerPizzas = async () => {
-            try {
-                const response = await fetch("http://localhost:5000/api/pizzas");
-                const data = await response.json();
-                setPizzas(data);
-            } catch (error) {
-                console.error("Error al cargar las pizzas:", error);
-            }
-        };
-
-        obtenerPizzas();
-    }, []);
-
     return (
         <>
             <Header />

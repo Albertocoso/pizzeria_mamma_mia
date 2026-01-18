@@ -1,8 +1,10 @@
 import { Link, NavLink } from "react-router-dom";
+import { useContext } from "react";
+import { CartContext } from "./context/CartContext.jsx";
 
 const Navbar = () => {
-    const total = 25000;
-    const token = false; // simulación
+    const token = false;
+    const { total } = useContext(CartContext);
 
     const linkClass = ({ isActive }) =>
         "btn btn-outline-light" + (isActive ? " fw-bold" : "");
@@ -24,7 +26,6 @@ const Navbar = () => {
                         <NavLink to="/profile" className={linkClass}>
                             🔓 Profile
                         </NavLink>
-                        {/* por ahora Logout no hace nada real */}
                         <button className="btn btn-outline-light">🔒 Logout</button>
                     </>
                 ) : (
@@ -38,7 +39,6 @@ const Navbar = () => {
                     </>
                 )}
 
-                {/* Total → /cart */}
                 <Link to="/cart" className="btn btn-success">
                     🛒 Total: ${total.toLocaleString("es-CL")}
                 </Link>
