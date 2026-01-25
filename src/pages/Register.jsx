@@ -1,6 +1,11 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { useNavigate } from "react-router-dom";
+import { UserContext } from "../context/UserContext.jsx";
 
 const Register = () => {
+  const navigate = useNavigate();
+  const { login } = useContext(UserContext);
+
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -11,6 +16,7 @@ const Register = () => {
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+    if (msg.text) setMsg({ type: "", text: "" });
   };
 
   const handleSubmit = (e) => {
@@ -18,7 +24,6 @@ const Register = () => {
 
     const { email, password, confirm } = form;
 
-    // Validaciones
     if (!email || !password || !confirm) {
       return setMsg({
         type: "danger",
@@ -40,10 +45,13 @@ const Register = () => {
       });
     }
 
+    login();
     setMsg({
       type: "success",
       text: "Registro exitoso 🎉",
     });
+
+    navigate("/", { replace: true });
   };
 
   return (
@@ -64,7 +72,6 @@ const Register = () => {
               )}
 
               <form onSubmit={handleSubmit} noValidate>
-                {/* Email */}
                 <div className="mb-3">
                   <label className="form-label">Email</label>
                   <div className="input-group">
@@ -81,7 +88,6 @@ const Register = () => {
                   </div>
                 </div>
 
-                {/* Contraseña */}
                 <div className="mb-3">
                   <label className="form-label">Contraseña</label>
                   <div className="input-group">
@@ -99,7 +105,6 @@ const Register = () => {
                   </div>
                 </div>
 
-                {/* Confirmar contraseña */}
                 <div className="mb-4">
                   <label className="form-label">Confirmar contraseña</label>
                   <div className="input-group">

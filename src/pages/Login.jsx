@@ -1,6 +1,11 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { useNavigate } from "react-router-dom";
+import { UserContext } from "../context/UserContext.jsx";
 
 const Login = () => {
+  const navigate = useNavigate();
+  const { login } = useContext(UserContext);
+
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -10,6 +15,7 @@ const Login = () => {
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+    if (msg.text) setMsg({ type: "", text: "" });
   };
 
   const handleSubmit = (e) => {
@@ -31,10 +37,14 @@ const Login = () => {
       });
     }
 
+    login();
     setMsg({
       type: "success",
       text: "Inicio de sesión exitoso ✅",
     });
+
+    // navega al Home
+    navigate("/", { replace: true });
   };
 
   return (
@@ -55,7 +65,6 @@ const Login = () => {
               )}
 
               <form onSubmit={handleSubmit} noValidate>
-                {/* Email */}
                 <div className="mb-3">
                   <label className="form-label">Email</label>
                   <div className="input-group">
@@ -107,4 +116,3 @@ const Login = () => {
 };
 
 export default Login;
-

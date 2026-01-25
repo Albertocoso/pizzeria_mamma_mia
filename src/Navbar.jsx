@@ -1,10 +1,11 @@
 import { Link, NavLink } from "react-router-dom";
 import { useContext } from "react";
 import { CartContext } from "./context/CartContext.jsx";
+import { UserContext } from "./context/UserContext.jsx";
 
 const Navbar = () => {
-    const token = false;
     const { total } = useContext(CartContext);
+    const { token, logout } = useContext(UserContext);
 
     const linkClass = ({ isActive }) =>
         "btn btn-outline-light" + (isActive ? " fw-bold" : "");
@@ -26,7 +27,13 @@ const Navbar = () => {
                         <NavLink to="/profile" className={linkClass}>
                             🔓 Profile
                         </NavLink>
-                        <button className="btn btn-outline-light">🔒 Logout</button>
+
+                        <button
+                            className="btn btn-outline-light"
+                            onClick={logout}
+                        >
+                            🔒 Logout
+                        </button>
                     </>
                 ) : (
                     <>
