@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { UserContext } from "../context/UserContext.jsx";
 
 const Login = () => {
-  const navigate = useNavigate();
   const { login } = useContext(UserContext);
+  const navigate = useNavigate();
 
   const [form, setForm] = useState({
     email: "",
@@ -18,7 +18,7 @@ const Login = () => {
     if (msg.text) setMsg({ type: "", text: "" });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const { email, password } = form;
@@ -37,13 +37,20 @@ const Login = () => {
       });
     }
 
-    login();
+    const result = await login(email, password);
+
+    if (!result?.ok) {
+      return setMsg({
+        type: "danger",
+        text: result?.msg || "No se pudo iniciar sesión.",
+      });
+    }
+
     setMsg({
       type: "success",
       text: "Inicio de sesión exitoso ✅",
     });
 
-    // navega al Home
     navigate("/", { replace: true });
   };
 
@@ -81,7 +88,6 @@ const Login = () => {
                   </div>
                 </div>
 
-                {/* Contraseña */}
                 <div className="mb-4">
                   <label className="form-label">Contraseña</label>
                   <div className="input-group">

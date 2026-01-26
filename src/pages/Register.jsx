@@ -4,7 +4,7 @@ import { UserContext } from "../context/UserContext.jsx";
 
 const Register = () => {
   const navigate = useNavigate();
-  const { login } = useContext(UserContext);
+  const { register } = useContext(UserContext);
 
   const [form, setForm] = useState({
     email: "",
@@ -19,7 +19,7 @@ const Register = () => {
     if (msg.text) setMsg({ type: "", text: "" });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const { email, password, confirm } = form;
@@ -45,7 +45,15 @@ const Register = () => {
       });
     }
 
-    login();
+    const result = await register(email, password);
+
+    if (!result?.ok) {
+      return setMsg({
+        type: "danger",
+        text: result?.msg || "No se pudo registrar.",
+      });
+    }
+
     setMsg({
       type: "success",
       text: "Registro exitoso 🎉",

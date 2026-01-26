@@ -1,16 +1,33 @@
-import { NavLink } from "react-router-dom";
+import { useContext, useEffect } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import { UserContext } from "../context/UserContext.jsx";
 
 const Profile = () => {
-  const email = "usuario@correo.com"; // estático por ahora
+  const { token, email, logout } = useContext(UserContext);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!token) navigate("/login", { replace: true });
+  }, [token, navigate]);
+
+  if (!token) return null;
+
+  const handleLogout = () => {
+    logout();
+    navigate("/", { replace: true });
+  };
 
   return (
     <section className="container my-5">
       <h2 className="mb-3">Perfil</h2>
+
       <p className="mb-4">
-        Email: <strong>{email}</strong>
+        Email: <strong>{email || "—"}</strong>
       </p>
 
-      <button className="btn btn-danger me-3">Cerrar sesión</button>
+      <button className="btn btn-danger me-3" onClick={handleLogout}>
+        Cerrar sesión
+      </button>
 
       <NavLink to="/" className="btn btn-outline-secondary">
         Volver al Home
